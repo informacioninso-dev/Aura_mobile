@@ -12,3 +12,6 @@ build/
 web-build/
 .env
 .env.local
+
+# Cache local del hook de diseño (la config .impeccable/config.json sí se versiona)
+.impeccable/hook.cache.json

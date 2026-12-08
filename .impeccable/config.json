@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/play/feature-graphic.html"
+        ],
+        "createdAt": "2026-12-08T11:36:10.710Z",
+        "reason": "Claude: render real a PNG (Edge headless) muestra fondo tinta #091322 con buen contraste; el chequeo mezcla los radial-gradient sobre blanco e ignora la capa var(--ink). Contrastes bajos reales (meses, etiquetas) ya corregidos."
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "docs/play/feature-graphic.html"
+        ],
+        "createdAt": "2026-12-08T11:37:31.486Z",
+        "reason": "Claude: paleta de marca existente, copiada de front/src/pages/home/Home.css (--home-lila #bd8bf2, --home-ink #091322, --home-green #18c892; el h1 em lila con subrayado en degradado es el mismo del hero de la landing). El grafico debe verse igual que la web."
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 > Memoria del proyecto que **viaja con el repo**. Cómo mantenerla: ver [AGENTS.md](AGENTS.md).
 > **Repo git PROPIO** y autocontenido — a futuro será un proyecto separado del backend/web, así que esta memoria NO depende de la del repo principal.
-> Mantenerla **curada y corta** (se lee cada sesión). Última actualización: **2026-10-13**.
+> Mantenerla **curada y corta** (se lee cada sesión). Última actualización: **2026-12-08**.
 
 ## 1. Qué es
 App móvil de Aura (finanzas personales), **Expo / React Native**. Repo `informacioninso-dev/Aura_mobile`, rama `main`. Consume la **API de PRODUCCIÓN**: `https://aura.binnso.com/api/` (`src/api/client.js`) — **no hay backend local propio**; se prueba contra prod.
@@ -46,6 +46,7 @@ Expo y React Native cambian **mucho** entre versiones; romper la matriz de compa
 - **Copy (Ecuador)**: mismas reglas que la web — tuteo (nunca voseo), "registrar" (no "cargar"), "contraseña" (no "clave"), plan "Gratis" (no "Free"), errores "No pudimos … Intenta de nuevo.", sin "correctamente", "gastos a cuotas" (no "diferidos") en textos visibles. El asistente se llama **"Dile a Aura"**. Al cambiar un texto en la web, replicarlo aquí (y viceversa).
 
 ## 7. Novedades (changelog — agregar arriba)
+- **2026-12-08** — **Cuenta de Google Play creada** (organización BINNSO): pago, DUNS, sitio, comerciante y teléfonos hechos; **esperando que Google active "Create app"** (verificación final). Todo lo que se carga en Play está listo en **`docs/google-play.md`** (ficha, formularios, cuenta de revisión, capturas) + gráfico de funciones en `docs/play/`. Próximo: cuenta de revisión propia (no la demo de clientes) con Pro de cortesía, 6 capturas (recortar: Play no acepta más de 2:1), crear la app y primera subida manual del `.aab` a prueba interna. El usuario tiene un APK instalado (verificar que diga v1.4.0 antes de capturar).
 - **2026-12-02** — DUNS obtenido: se prepara la publicación en App Store y Play. Revisión de requisitos de tienda (ver §4) + `ios.config.usesNonExemptEncryption: false`. La versión del Perfil ya salía de `app.json` (quitada la nota vieja de pendiente).
 - **2026-10-24** — Parche de seguridad: axios 1.16.1 → 1.20.0 (22 avisos), expo 54.0.38, `npm audit fix` (21 → 8 avisos). Los 8 restantes (node-forge sin versión corregida, postcss e image-size fijados por `@expo/metro-config`/metro) son **solo de herramientas de build**, no entran al APK; se van al migrar de SDK. **NO** `npm audit fix --force`: propone bajar a Expo 44. SDK 54 sale de soporte (actual: SDK 57) → planificar la migración.
 - **2026-10-13** — Dependencias alineadas a SDK 54 (`expo install --fix`; antes notifications/splash/local-auth eran de un SDK viejo), + `expo-font`, − `expo-modules-core`, dedupe de `expo-constants`: expo-doctor 18/18. Plan **Gratis: 1 mes proyectado** (lo impone el backend; el móvil muestra `months` de la respuesta). Perfil muestra la versión de `app.json`.
