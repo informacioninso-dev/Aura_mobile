@@ -84,13 +84,21 @@ Cuidamos tu plata, para que tú vivas tranquilo.
 | Teléfono | El de la empresa (opcional) |
 | Política de privacidad | `https://aura.binnso.com/privacidad` |
 
-### Gráficos (pendiente de preparar)
+### Gráficos
 
-| Elemento | Requisito |
-|---|---|
-| Ícono | PNG 512×512, 32 bits, máx. 1 MB (sale de `assets/icon.png`, reescalado) |
-| Gráfico de funciones | PNG/JPG **1024×500**, obligatorio |
-| Capturas de teléfono | Mín. 2, ideal 4–8, verticales 9:16 (ej. 1080×1920). Con la **cuenta demo**: Dashboard, Proyección, Simulador, Dile a Aura, Gastos, Salud financiera |
+| Elemento | Requisito | Estado |
+|---|---|---|
+| Ícono | PNG 512×512, 32 bits, máx. 1 MB | Usar `front/public/icon-512.png` |
+| Gráfico de funciones | PNG/JPG **1024×500**, obligatorio | ✅ `docs/play/feature-graphic.png` |
+| Capturas de teléfono | Mín. 2, ideal 4–8. Lados entre 320 y 3840 px y **el lado largo no puede pasar del doble del corto** | Pendiente (ver §6) |
+
+Para regenerar el gráfico de funciones (fuente: `docs/play/feature-graphic.html`, con Plus Jakarta Sans y el logo):
+
+```powershell
+& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars `
+  --force-device-scale-factor=1 --window-size=1024,500 "--screenshot=$PWD\docs\play\feature-graphic.png" `
+  "file:///$($PWD -replace '\\','/')/docs/play/feature-graphic.html"
+```
 
 ---
 
@@ -143,8 +151,49 @@ No declarar: ubicación, contactos, fotos, identificadores de dispositivo, histo
 
 ## 5. Pendientes antes de enviar a revisión
 
-- [ ] Crear la **cuenta demo en prod** con datos (y no borrarla nunca).
-- [ ] Gráfico de funciones 1024×500 + capturas.
+- [ ] Crear la **cuenta demo en prod** con datos (y no borrarla nunca) — §6.
+- [x] Gráfico de funciones 1024×500.
+- [ ] Capturas del teléfono — §6.
 - [ ] Probar el APK `preview` en un teléfono real (no Expo Go).
+- [ ] Credenciales de la cuenta demo en el formulario "Acceso a la app" (**no** commitearlas aquí: van en el gestor de contraseñas).
 - [ ] Build `production` (.aab) → primera subida **manual** a Prueba interna.
 - [ ] Quitar `react-native-webview` de `package.json` (no se usa en `src/`; solo suma peso al APK) — opcional.
+
+---
+
+## 6. Cuenta demo y capturas
+
+### 6.1 La cuenta demo (para los revisores de Google y para las capturas)
+
+1. **Registrarla en prod** (aura.binnso.com o la app) con un correo de la empresa que nadie use, p. ej. un alias `demo@binnso.com`. Contraseña larga y **guardada en el gestor**, no en el repo. El registro no pide confirmar el correo.
+2. **Darle Pro de cortesía** desde el superadmin (asignación de plan tipo **"Cortesía"**, sin fecha de fin): así el revisor ve todas las funciones sin pagar nada.
+3. **Datos inventados pero creíbles** (nunca datos reales de nadie). Registrar con fechas de **2–3 meses atrás** para que haya historial y la proyección se vea rica:
+
+| Qué | Registro sugerido |
+|---|---|
+| Ingreso puntual | "Ahorros iniciales" — $1.500 (hace 3 meses) |
+| Ingreso fijo | "Sueldo" — $1.200 mensual |
+| Gastos fijos | Arriendo $350 · Internet $30 · Plan celular $15 · Gimnasio $25 |
+| Gastos variables | Supermercado ~$220/mes · Transporte ~$60/mes (con montos reales distintos cada mes) |
+| Gastos puntuales | "Regalo de cumpleaños" $40 · "Mantenimiento del carro" $120 |
+| Gasto a cuotas | "Celular nuevo" $600 en 12 cuotas |
+| Cuentas con personas | "Andrés me debe" $25 · "Le debo a Sofi" $15 |
+| Presupuesto | Límites en Comida, Transporte y Entretenimiento (uno cerca del límite se ve bien) |
+| Simulador | Dejar listo: "Laptop" pago único $900 |
+
+Que el saldo quede **positivo y sano**: es lo que verá la gente en la tienda.
+
+### 6.2 Las capturas (de 4 a 8)
+
+Orden sugerido (lo primero que se ve en la tienda va primero):
+
+1. **Mi dinero** — "Te queda este mes".
+2. **Proyección** — la gráfica de los próximos meses.
+3. **Simulador** — la laptop simulada contra tu saldo futuro.
+4. **Dile a Aura** — con una frase como "gasté 12 en almuerzo y 3 en taxi".
+5. **Lo gastado** — fijos con la vista por mes.
+6. **Salud financiera** — el puntaje.
+
+Antes de capturar: batería cargada, sin notificaciones en la barra, modo no molestar, hora "limpia". Captura con **Encendido + Bajar volumen**.
+
+⚠️ **Proporción**: Play rechaza capturas cuyo lado largo pase del **doble** del corto. Casi todos los celulares actuales son 20:9 (p. ej. 1080×2400 = 2,22) → **hay que recortarlas** a 1080×2160 o menos (quitando parte de la barra de estado / navegación). Alternativa: enmarcarlas en un lienzo 1080×1920 con un titular arriba, con el mismo estilo de `docs/play/feature-graphic.html`.

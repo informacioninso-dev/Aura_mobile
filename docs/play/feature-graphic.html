@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Gráfico de funciones de Google Play (1024×500). Fuente para regenerar
+     feature-graphic.png: ver docs/google-play.md, sección Gráficos. -->
+<style>
+  @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-800.woff2') format('woff2'); font-weight: 800; }
+
+  :root {
+    --ink: #091322; --ink-2: #111d31; --paper: #f3eedf;
+    --green: #18c892; --lila: #bd8bf2; --coral: #ff7d78;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; }
+  body {
+    font-family: 'Jakarta', system-ui, sans-serif;
+    color: var(--paper);
+    background:
+      radial-gradient(520px 340px at 88% 18%, rgba(189,139,242,0.20), transparent 70%),
+      radial-gradient(460px 300px at 70% 105%, rgba(24,200,146,0.16), transparent 70%),
+      var(--ink);
+    position: relative;
+  }
+
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 520px;
+          display: flex; flex-direction: column; justify-content: center; }
+
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+  .plate { width: 56px; height: 56px; border-radius: 16px; background: var(--paper);
+           display: grid; place-items: center; }
+  .plate img { width: 40px; height: auto; display: block; }
+  .brand span { font-weight: 800; font-size: 30px; letter-spacing: -0.02em; }
+
+  h1 { font-weight: 700; font-size: 54px; line-height: 1.02; letter-spacing: -0.045em; }
+  h1 em { color: var(--lila); font-style: italic; position: relative; white-space: nowrap; }
+  h1 em::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px;
+                 background: linear-gradient(90deg, var(--lila), transparent); }
+
+  p { margin-top: 30px; font-weight: 500; font-size: 19px; line-height: 1.45;
+      color: rgba(243,238,223,0.82); max-width: 440px; }
+
+  .card { position: absolute; right: 64px; top: 96px; width: 330px; height: 308px;
+          border-radius: 26px; padding: 26px 26px 22px;
+          background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+          border: 1px solid rgba(243,238,223,0.14);
+          box-shadow: 0 30px 60px rgba(0,0,0,0.35); }
+  .label { font-weight: 500; font-size: 14px; color: rgba(243,238,223,0.78); }
+  .amount { font-weight: 800; font-size: 44px; letter-spacing: -0.03em; margin-top: 4px; }
+  .amount small { font-size: 24px; font-weight: 700; color: rgba(243,238,223,0.78); margin-right: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+          font-weight: 700; font-size: 13px; color: var(--green);
+          background: rgba(24,200,146,0.12); border-radius: 999px; padding: 5px 11px; }
+  svg { position: absolute; left: 22px; right: 22px; bottom: 40px; }
+  .months { position: absolute; left: 26px; right: 26px; bottom: 18px;
+            display: flex; justify-content: space-between;
+            font-weight: 500; font-size: 13px; color: rgba(243,238,223,0.72); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand">
+      <div class="plate"><img src="../../assets/logo-mark.png" alt=""></div>
+      <span>Aura</span>
+    </div>
+    <h1>Antes de gastar,<br><em>mira si te alcanza.</em></h1>
+    <p>Ordena tu plata, mira tus próximos meses y simula antes de decidir.</p>
+  </div>
+
+  <div class="card">
+    <div class="label">Te queda este mes</div>
+    <div class="amount"><small>$</small>482</div>
+    <div class="chip">▲ Tus próximos meses vienen bien</div>
+
+    <svg width="286" height="118" viewBox="0 0 286 118" fill="none">
+      <defs>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#18c892" stop-opacity="0.35"/>
+          <stop offset="1" stop-color="#18c892" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 92 C 30 88, 45 70, 72 74 S 120 60, 143 52 S 190 58, 214 40 S 260 22, 286 12 L 286 118 L 0 118 Z" fill="url(#fill)"/>
+      <path d="M0 92 C 30 88, 45 70, 72 74 S 120 60, 143 52 S 190 58, 214 40 S 260 22, 286 12"
+            stroke="#18c892" stroke-width="3" stroke-linecap="round"/>
+      <line x1="143" y1="0" x2="143" y2="118" stroke="rgba(243,238,223,0.18)" stroke-dasharray="3 4"/>
+      <circle cx="143" cy="52" r="6" fill="#091322" stroke="#bd8bf2" stroke-width="3"/>
+    </svg>
+    <div class="months"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span></div>
+  </div>
+</body>
+</html>
