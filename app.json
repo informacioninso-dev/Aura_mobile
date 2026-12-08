@@ -10,6 +10,9 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.binnso.aura",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "NSMicrophoneUsageDescription": "Aura necesita el micrófono para el asistente de voz.",
         "NSFaceIDUsageDescription": "Aura usa Face ID para proteger tu información financiera."
