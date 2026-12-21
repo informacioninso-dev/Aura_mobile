@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
-import { PanResponder, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { PanResponder, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text, FONT_FAMILY } from './Typography'
 import Svg, { Circle, Defs, Line, LinearGradient, Path, Rect, Stop, Text as SvgText } from 'react-native-svg'
 import Ionicons from '@expo/vector-icons/Ionicons'
 
@@ -141,8 +142,8 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
             {/* Zona bajo cero: estar en rojo se ve de un vistazo */}
             {min < 0 ? <Rect x={0} y={zeroY} width={width} height={Math.max(0, H - PB - zeroY)} fill={colors.danger} fillOpacity={0.07} /> : null}
             <Line x1={0} x2={width} y1={zeroY} y2={zeroY} stroke={min < 0 ? colors.danger : 'rgba(255,255,255,0.12)'} strokeOpacity={min < 0 ? 0.5 : 1} strokeDasharray="4 4" />
-            <SvgText x={PL + 2} y={PT + 2} fontSize="9" fill={colors.textFaint}>{formatMoneyAxis(max)}</SvgText>
-            {min < 0 ? <SvgText x={PL + 2} y={zeroY - 4} fontSize="9" fill={colors.textFaint}>$0</SvgText> : null}
+            <SvgText fontFamily={FONT_FAMILY} x={PL + 2} y={PT + 2} fontSize="9" fill={colors.textFaint}>{formatMoneyAxis(max)}</SvgText>
+            {min < 0 ? <SvgText fontFamily={FONT_FAMILY} x={PL + 2} y={zeroY - 4} fontSize="9" fill={colors.textFaint}>$0</SvgText> : null}
 
             {area ? <Path d={area} fill="url(#area)" /> : null}
             {realPath ? <Path d={realPath} stroke={colors.primary} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" /> : null}
@@ -166,7 +167,7 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
             ) : null}
 
             {labelIdx.map((i) => (
-              <SvgText
+              <SvgText fontFamily={FONT_FAMILY}
                 key={i}
                 x={Math.min(Math.max(x(i), 16), width - 16)}
                 y={H - 6}

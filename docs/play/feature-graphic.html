@@ -5,9 +5,9 @@
 <!-- Gráfico de funciones de Google Play (1024×500). Fuente para regenerar
      feature-graphic.png: ver docs/google-play.md, sección Gráficos. -->
 <style>
-  @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-500.woff2') format('woff2'); font-weight: 500; }
-  @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-700.woff2') format('woff2'); font-weight: 700; }
-  @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-800.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Schibsted'; src: url('fonts/schibsted-grotesk-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Schibsted'; src: url('fonts/schibsted-grotesk-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Schibsted'; src: url('fonts/schibsted-grotesk-800.woff2') format('woff2'); font-weight: 800; }
 
   :root {
     --ink: #091322; --ink-2: #111d31; --paper: #f3eedf;
@@ -16,7 +16,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1024px; height: 500px; overflow: hidden; }
   body {
-    font-family: 'Jakarta', system-ui, sans-serif;
+    font-family: 'Schibsted', system-ui, sans-serif;
     color: var(--paper);
     background:
       radial-gradient(520px 340px at 88% 18%, rgba(189,139,242,0.20), transparent 70%),
@@ -34,17 +34,15 @@
   .plate img { width: 40px; height: auto; display: block; }
   .brand span { font-weight: 800; font-size: 30px; letter-spacing: -0.02em; }
 
-  h1 { font-weight: 700; font-size: 54px; line-height: 1.02; letter-spacing: -0.045em; }
-  h1 em { color: var(--lila); font-style: italic; position: relative; white-space: nowrap; }
-  h1 em::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px;
-                 background: linear-gradient(90deg, var(--lila), transparent); }
+  h1 { font-weight: 700; font-size: 54px; line-height: 1.02; letter-spacing: -0.015em; }
+  h1 em { font-style: normal; white-space: nowrap; }
 
   p { margin-top: 30px; font-weight: 500; font-size: 19px; line-height: 1.45;
       color: rgba(243,238,223,0.82); max-width: 440px; }
 
   .card { position: absolute; right: 64px; top: 96px; width: 330px; height: 308px;
           border-radius: 26px; padding: 26px 26px 22px;
-          background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+          background: rgba(255,255,255,0.06);
           border: 1px solid rgba(243,238,223,0.14);
           box-shadow: 0 30px 60px rgba(0,0,0,0.35); }
   .label { font-weight: 500; font-size: 14px; color: rgba(243,238,223,0.78); }

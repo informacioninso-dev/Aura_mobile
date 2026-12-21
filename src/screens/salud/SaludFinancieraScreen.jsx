@@ -1,14 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { colors } from '../../theme/theme'
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  ActivityIndicator,
-  RefreshControl,
-  TouchableOpacity,
-} from 'react-native'
+import { View, ScrollView, StyleSheet, ActivityIndicator, RefreshControl, TouchableOpacity } from 'react-native'
+import { Text } from '../../components/ui/Typography'
 import Svg, { Circle } from 'react-native-svg'
 import { useTopInset } from '../../hooks/useTopInset'
 import ScreenHeader from '../../components/ui/ScreenHeader'

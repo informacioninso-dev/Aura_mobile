@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, TouchableOpacity, Alert, Modal, TextInput } from 'react-native'
+import { View, FlatList, StyleSheet, ActivityIndicator, TouchableOpacity, Alert, Modal } from 'react-native'
+import { Text, TextInput } from '../../components/ui/Typography'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import api from '../../api/client'
 import { formatMoney } from '../../utils/formatters'

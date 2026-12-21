@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, ActivityIndicator, Alert } from 'react-native'
+import { View, ScrollView, StyleSheet, TouchableOpacity, ActivityIndicator, Alert } from 'react-native'
+import { Text } from '../../components/ui/Typography'
 import * as Sharing from 'expo-sharing'
 import { File, Paths } from 'expo-file-system'
 import api from '../../api/client'

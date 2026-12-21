@@ -1,7 +1,8 @@
 import { NavigationContainer } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { ActivityIndicator, Text, View, TouchableOpacity, StyleSheet, ScrollView, Platform, Linking } from 'react-native'
+import { ActivityIndicator, View, TouchableOpacity, StyleSheet, ScrollView, Platform, Linking } from 'react-native'
+import { Text, FONT_FAMILY } from '../components/ui/Typography'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { useAuth } from '../context/AuthContext'
@@ -206,7 +207,7 @@ function MainTabs() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarIcon: ({ focused, color }) => <TabIcon name={route.name} focused={focused} color={color} />,
-        tabBarLabelStyle: { fontSize: 10.5, fontWeight: '600', marginTop: 2 },
+        tabBarLabelStyle: { fontFamily: FONT_FAMILY, fontSize: 10.5, fontWeight: '600', marginTop: 2 },
         tabBarItemStyle: { paddingVertical: 4 },
       })}
     >

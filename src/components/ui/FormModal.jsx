@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { colors } from '../../theme/theme'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  Modal, View, Text, TextInput, TouchableOpacity,
-  StyleSheet, ScrollView, ActivityIndicator, Platform,
-} from 'react-native'
+import { Modal, View, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator, Platform } from 'react-native'
+import { Text, TextInput } from './Typography'
 import DateTimePicker from '@react-native-community/datetimepicker'
 
 const FREQ_OPTIONS = [

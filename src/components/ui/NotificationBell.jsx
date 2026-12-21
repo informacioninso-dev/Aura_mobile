@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { colors } from '../../theme/theme'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  Modal, View, Text, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator,
-} from 'react-native'
-
+import { Modal, View, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator } from 'react-native'
+import { Text } from './Typography'
 import api from '../../api/client'
 
 /**

@@ -1,9 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { colors } from '../../theme/theme'
-import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet,
-  ActivityIndicator, ScrollView, Animated, Easing,
-} from 'react-native'
+import { View, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView, Animated, Easing } from 'react-native'
+import { Text, TextInput } from '../../components/ui/Typography'
 import { Audio } from 'expo-av'
 import api from '../../api/client'
 import { getApiErrorMessage } from '../../api/errors'

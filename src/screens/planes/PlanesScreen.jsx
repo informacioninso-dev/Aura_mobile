@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-native'
+import { View, ScrollView, StyleSheet, ActivityIndicator } from 'react-native'
+import { Text } from '../../components/ui/Typography'
 import { useAuth } from '../../context/AuthContext'
 import api from '../../api/client'
 import { useTopInset } from '../../hooks/useTopInset'

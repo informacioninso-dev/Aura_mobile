@@ -79,6 +79,22 @@ for (const f of lista) {
     },
   })
   if (faltan.size) problemas.push(`${rel}: sin declarar → ${[...faltan].join(', ')}`)
+
+  // 3. Fuente de marca: Text/TextInput salen de components/ui/Typography. Uno
+  //    importado de 'react-native' se ve con la fuente del sistema (dic 2026).
+  if (!rel.endsWith(path.join('components', 'ui', 'Typography.jsx'))) {
+    babel.traverse(ast, {
+      ImportDeclaration(p) {
+        if (p.node.source.value !== 'react-native') return
+        for (const s of p.node.specifiers) {
+          const n = s.imported?.name
+          if (n === 'Text' || n === 'TextInput') {
+            problemas.push(`${rel}:${s.loc.start.line}: ${n} de 'react-native' → impórtalo de components/ui/Typography`)
+          }
+        }
+      },
+    })
+  }
 }
 
 if (problemas.length) {
@@ -86,4 +102,4 @@ if (problemas.length) {
   console.log(`\n✗ ${problemas.length} problema(s) en ${lista.length} archivos`)
   process.exit(1)
 }
-console.log(`✓ ${lista.length} archivos: sintaxis, imports y orden de hooks OK`)
+console.log(`✓ ${lista.length} archivos: sintaxis, imports, orden de hooks y fuente de marca OK`)

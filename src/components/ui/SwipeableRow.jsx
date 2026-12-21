@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native'
+import { View, TouchableOpacity, StyleSheet, Animated } from 'react-native'
+import { Text } from './Typography'
 import Swipeable from 'react-native-gesture-handler/Swipeable'
 import { colors } from '../../theme/theme'
 

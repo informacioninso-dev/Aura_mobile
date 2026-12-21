@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { colors } from '../../theme/theme'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  Modal, View, Text, TextInput, TouchableOpacity,
-  StyleSheet, ScrollView, ActivityIndicator, Alert,
-} from 'react-native'
-
+import { Modal, View, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator, Alert } from 'react-native'
+import { Text, TextInput } from '../../components/ui/Typography'
 import api from '../../api/client'
 import { formatMoney } from '../../utils/formatters'
 

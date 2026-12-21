@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
+import { View, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from 'react-native'
+import { Text, TextInput } from '../../components/ui/Typography'
 import { useAuth } from '../../context/AuthContext'
 import { getApiErrorMessage } from '../../api/errors'
 import { getAccess, getRefresh } from '../../api/authStorage'

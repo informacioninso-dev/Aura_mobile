@@ -91,7 +91,7 @@ Cuidamos tu plata, para que tú vivas tranquilo.
 | Gráfico de funciones | PNG/JPG **1024×500**, obligatorio | ✅ `docs/play/feature-graphic.png` |
 | Capturas de teléfono | Mín. 2, ideal 4–8. Lados entre 320 y 3840 px y **el lado largo no puede pasar del doble del corto** | Pendiente (ver §6) |
 
-Para regenerar el gráfico de funciones (fuente: `docs/play/feature-graphic.html`, con Plus Jakarta Sans y el logo):
+Para regenerar el gráfico de funciones (fuente: `docs/play/feature-graphic.html`, con Schibsted Grotesk y el logo):
 
 ```powershell
 & "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars `

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
-
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text, TextInput } from '../../components/ui/Typography'
 import { colors } from '../../theme/theme'
 import s from './authStyles'
 
