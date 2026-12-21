@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { colors } from '../../theme/theme'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Modal, View, Text, TextInput, TouchableOpacity,
   StyleSheet, ScrollView, ActivityIndicator, Alert,
@@ -21,6 +22,9 @@ function hoyLocal() {
  * el valor real) y la lista de compras con borrado.
  */
 export default function RubroModal({ visible, rubro, anio, mes, onClose, onChanged }) {
+  // Android 16 dibuja el modal bajo la barra de navegación: sin esto el botón
+  // de abajo queda tapado con la navegación de 3 botones.
+  const insets = useSafeAreaInsets()
   const [consumos, setConsumos] = useState([])
   const [loading, setLoading] = useState(false)
   const [monto, setMonto] = useState('')
@@ -106,7 +110,7 @@ export default function RubroModal({ visible, rubro, anio, mes, onClose, onChang
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={s.overlay}>
-        <View style={s.sheet}>
+        <View style={[s.sheet, { paddingBottom: 30 + insets.bottom }]}>
           <View style={s.handle} />
           <Text style={s.title}>{rubro.descripcion}</Text>
 

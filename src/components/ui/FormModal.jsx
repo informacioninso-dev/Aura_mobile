@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { colors } from '../../theme/theme'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Modal, View, Text, TextInput, TouchableOpacity,
   StyleSheet, ScrollView, ActivityIndicator, Platform,
@@ -23,6 +24,9 @@ const CATEGORIAS = [
 ]
 
 export default function FormModal({ visible, onClose, onSave, title, fields, initialValues = {}, loading }) {
+  // Android 16 dibuja el modal bajo la barra de navegación: sin esto el botón
+  // de abajo queda tapado con la navegación de 3 botones.
+  const insets = useSafeAreaInsets()
   const [values, setValues] = useState(initialValues)
   const [showDate, setShowDate] = useState(false)
 
@@ -42,7 +46,7 @@ export default function FormModal({ visible, onClose, onSave, title, fields, ini
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={s.overlay}>
-        <View style={s.sheet}>
+        <View style={[s.sheet, { paddingBottom: 36 + insets.bottom }]}>
           <View style={s.handle} />
           <Text style={s.title}>{title}</Text>
 

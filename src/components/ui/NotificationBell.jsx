@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { colors } from '../../theme/theme'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Modal, View, Text, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator,
 } from 'react-native'
@@ -11,6 +12,9 @@ import api from '../../api/client'
  * no leidas y, al tocarla, un panel con la lista y "marcar todas leidas".
  */
 export default function NotificationBell() {
+  // Android 16 dibuja el modal bajo la barra de navegación: sin esto el botón
+  // de abajo queda tapado con la navegación de 3 botones.
+  const insets = useSafeAreaInsets()
   const [notifs, setNotifs] = useState([])
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -60,7 +64,7 @@ export default function NotificationBell() {
 
       <Modal visible={open} animationType="slide" transparent onRequestClose={() => setOpen(false)}>
         <View style={s.overlay}>
-          <View style={s.sheet}>
+          <View style={[s.sheet, { paddingBottom: 30 + insets.bottom }]}>
             <View style={s.handle} />
             <View style={s.head}>
               <Text style={s.title}>Notificaciones</Text>

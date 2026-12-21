@@ -32,6 +32,9 @@ export default function AsistenteScreen() {
   const [transcribiendo, setTranscribiendo] = useState(false)
   const [cargando, setCargando] = useState(false)
   const [parsed, setParsed] = useState(null)
+  // Una frase puede traer varios movimientos ("gasté 12 en almuerzo y 3 en taxi"):
+  // el backend responde { movimientos: [...] } y se revisan todos juntos.
+  const [parsedList, setParsedList] = useState(null)
   const [edits, setEdits] = useState({})
   const [guardando, setGuardando] = useState(false)
   const [exito, setExito] = useState(false)
@@ -65,6 +68,7 @@ export default function AsistenteScreen() {
   function resetear() {
     setTexto('')
     setParsed(null)
+    setParsedList(null)
     setEdits({})
     setError('')
     setExito(false)
@@ -81,7 +85,7 @@ export default function AsistenteScreen() {
       if (status !== 'granted') {
         setError(canAskAgain
           ? 'Permiso de micrófono denegado. Intenta de nuevo.'
-          : 'Habilita el micrófono en Configuración → Expo Go → Micrófono.')
+          : 'Habilita el micrófono en Ajustes → Aplicaciones → Aura → Permisos.')
         return
       }
 
@@ -122,7 +126,11 @@ export default function AsistenteScreen() {
     setCargando(true); setError('')
     try {
       const { data } = await api.post('/finanzas/asistente/parsear/', { texto })
-      setParsed(data); setEdits({})
+      if (Array.isArray(data?.movimientos)) {
+        if (data.movimientos.length === 1) setParsed(data.movimientos[0])
+        else setParsedList(data.movimientos.map((m, i) => ({ ...m, _key: String(i) })))
+      } else setParsed(data)
+      setEdits({})
     } catch (e) { setError(getApiErrorMessage(e, 'No te entendí bien. Prueba con algo como "gasté $20 en almuerzo".')) }
     finally { setCargando(false) }
   }
@@ -141,6 +149,39 @@ export default function AsistenteScreen() {
     }
   }
 
+  function actualizarItem(key, campoItem, val) {
+    setParsedList((list) => list.map((m) => (m._key === key ? { ...m, [campoItem]: val } : m)))
+  }
+
+  function quitarItem(key) {
+    setParsedList((list) => {
+      const next = list.filter((m) => m._key !== key)
+      return next.length ? next : null
+    })
+  }
+
+  async function confirmarLista() {
+    setGuardando(true); setError('')
+    const total = parsedList.length
+    const pendientes = []
+    for (const m of parsedList) {
+      try {
+        await api.post(ENDPOINT_MAP[m.tipo], buildPayload({ ...m, monto: parseFloat(m.monto) || m.monto }))
+      } catch {
+        pendientes.push(m)
+      }
+    }
+    setGuardando(false)
+    if (!pendientes.length) {
+      setExito(true)
+      setTimeout(resetear, 1600)
+    } else {
+      // Solo quedan en la lista los que fallaron: reintentar no duplica los ya guardados.
+      setParsedList(pendientes)
+      setError(`Guardamos ${total - pendientes.length} de ${total}. Revisa los que quedan e intenta de nuevo.`)
+    }
+  }
+
   const esGasto = TIPOS_GASTO.includes(parsed?.tipo)
   const esFijo = TIPOS_RECURRENTES.includes(parsed?.tipo)
   const topPad = useTopInset()
@@ -156,7 +197,59 @@ export default function AsistenteScreen() {
     <ScrollView style={s.root} contentContainerStyle={[s.content, { paddingTop: topPad }]} keyboardShouldPersistTaps="handled">
       <ScreenHeader title="✨ Dile a Aura" subtitle="Habla o escribe lo que pasó" accent />
 
-      {!parsed ? (
+      {parsedList ? (
+        <>
+          <Text style={s.confirmLabel}>
+            Encontré <Text style={s.confirmCount}>{parsedList.length}</Text> movimientos. Revísalos y guárdalos:
+          </Text>
+          {parsedList.map((m) => {
+            const gasto = TIPOS_GASTO.includes(m.tipo)
+            return (
+              <View key={m._key} style={[s.card, { borderColor: gasto ? colors.borderExpense : colors.borderIncome }]}>
+                <View style={s.itemHead}>
+                  <Text style={[s.tipo, { color: gasto ? colors.danger : colors.success, marginBottom: 0 }]}>{TIPO_LABELS[m.tipo] || 'Movimiento'}</Text>
+                  <TouchableOpacity
+                    onPress={() => quitarItem(m._key)}
+                    hitSlop={12}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Quitar ${m.descripcion || 'movimiento'}`}
+                  >
+                    <Text style={s.quitar}>Quitar</Text>
+                  </TouchableOpacity>
+                </View>
+                <View style={s.row}>
+                  <TextInput
+                    style={[s.fieldInput, { flex: 2, marginRight: 8 }]}
+                    value={m.descripcion || ''}
+                    onChangeText={(v) => actualizarItem(m._key, 'descripcion', v)}
+                    placeholder="Descripción"
+                    placeholderTextColor={colors.placeholder}
+                  />
+                  <TextInput
+                    style={[s.fieldInput, { flex: 1 }]}
+                    value={String(m.monto ?? '')}
+                    onChangeText={(v) => actualizarItem(m._key, 'monto', v)}
+                    keyboardType="decimal-pad"
+                    placeholder="Monto"
+                    placeholderTextColor={colors.placeholder}
+                  />
+                </View>
+              </View>
+            )
+          })}
+
+          {error ? <Text style={s.error}>{error}</Text> : null}
+
+          <View style={s.row}>
+            <TouchableOpacity style={s.btnSecondary} onPress={resetear} disabled={guardando}>
+              <Text style={s.btnSecondaryText}>Volver</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[s.btn, s.btnFlex]} onPress={confirmarLista} disabled={guardando}>
+              {guardando ? <ActivityIndicator color={colors.text} /> : <Text style={s.btnText}>Guardar los {parsedList.length}</Text>}
+            </TouchableOpacity>
+          </View>
+        </>
+      ) : !parsed ? (
         <>
           {/* Botón de micrófono */}
           <View style={s.micSection}>
@@ -283,6 +376,9 @@ const s = StyleSheet.create({
   btnSecondary: { flex: 1, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)', borderRadius: 12, padding: 15, alignItems: 'center', marginRight: 10 },
   btnSecondaryText: { color: 'rgba(255,255,255,0.6)', fontWeight: '600' },
   confirmLabel: { color: colors.textMuted, fontSize: 13, marginBottom: 12 },
+  confirmCount: { color: colors.text, fontWeight: '700' },
+  itemHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
+  quitar: { color: colors.textMuted, fontSize: 12, fontWeight: '600' },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderRadius: 16, padding: 16, marginBottom: 16, gap: 4 },
   tipo: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 },
   fieldLabel: { color: colors.textFaint, fontSize: 11, marginBottom: 4 },
