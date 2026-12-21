@@ -166,6 +166,16 @@ No declarar: ubicación, contactos, fotos, identificadores de dispositivo, histo
 
 ### 6.1 La cuenta demo (para los revisores de Google y para las capturas)
 
+**Atajo (recomendado):** en el servidor, el comando del backend la crea completa, con Pro de cortesía y todos los datos de la tabla de abajo, en un solo paso:
+
+```bash
+cd /var/www/aura/back && source .venv/bin/activate
+python manage.py sembrar_cuenta_demo --email revision@binnso.com            # la primera vez (pide la contraseña)
+python manage.py sembrar_cuenta_demo --email revision@binnso.com --refrescar # antes de cada revisión: datos al día
+```
+
+Los pasos 0 a 3 de abajo son la alternativa a mano.
+
 0. **No usar la demo que se muestra a clientes**: otros conocen su contraseña y Google entra de nuevo en cada actualización, así que la cuenta de revisión tiene que ser estable por años. Atajo: en la demo de clientes, **Importar / Respaldo → Exportar**, y en la cuenta nueva **Importar** ese archivo (mismos datos, sin registrar todo a mano). La demo de clientes sí sirve para las capturas.
 1. **Registrarla en prod** (aura.binnso.com o la app) con un correo de la empresa que nadie use, p. ej. `revision@binnso.com`. Contraseña larga y **guardada en el gestor**, no en el repo. El registro no pide confirmar el correo.
 2. **Darle Pro de cortesía** desde el superadmin (asignación de plan tipo **"Cortesía"**, sin fecha de fin): así el revisor ve todas las funciones sin pagar nada.
