@@ -154,7 +154,8 @@ No declarar: ubicación, contactos, fotos, identificadores de dispositivo, histo
 - [ ] Crear la **cuenta demo en prod** con datos (y no borrarla nunca) — §6.
 - [x] Gráfico de funciones 1024×500.
 - [ ] Capturas del teléfono — §6.
-- [ ] Probar el APK `preview` en un teléfono real (no Expo Go).
+- [x] Revisión técnica del manifiesto (permisos, backup, ícono de notificación) — 2026-12-21.
+- [ ] Probar el APK `preview` en un teléfono real (no Expo Go): login, Dile a Aura por voz, huella, importar/exportar, una notificación, y los formularios (modales) con **navegación de 3 botones**, para que el botón Guardar no quede debajo de la barra.
 - [ ] Credenciales de la cuenta demo en el formulario "Acceso a la app" (**no** commitearlas aquí: van en el gestor de contraseñas).
 - [ ] Build `production` (.aab) → primera subida **manual** a Prueba interna.
 - [ ] Quitar `react-native-webview` de `package.json` (no se usa en `src/`; solo suma peso al APK) — opcional.
