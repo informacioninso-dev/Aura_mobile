@@ -37,38 +37,37 @@ Antes de gastar, mira si te alcanza. Ordena tu plata y simula tus decisiones.
 ```
 Antes de gastar, mira si te alcanza.
 
-Aura te muestra cuánto te queda de verdad este mes, cómo vienen tus próximos meses y qué pasaría con tu plata si tomas esa decisión. Sin planillas y sin estrés: la calma de tener el control.
+Registras lo que entra y lo que sale, y Aura hace las cuentas: cuánto te queda de verdad este mes, con cuánto cerrarías los próximos meses y qué pasa con tu saldo si haces esa compra.
 
-LAS TRES RESPUESTAS QUE NECESITAS ANTES DE MOVER TU DINERO
+Tres preguntas antes de mover tu dinero
 
 ¿Cuánto me queda de verdad?
-Aura descuenta tus gastos fijos, variables, cuotas y compromisos para mostrarte el dinero realmente disponible.
+Aura descuenta tus gastos fijos, variables, cuotas y compromisos para mostrarte el dinero que de verdad tienes disponible.
 
 ¿Cómo vienen mis próximos meses?
-La proyección convierte tu historial en una ruta clara. Ve a dónde llega tu plata mes a mes y descubre a tiempo si se viene un mes en rojo.
+La proyección usa tu historial y tus gastos fijos para estimar con cuánto cierras cada mes, y marca los que quedarían en negativo.
 
 ¿Qué pasa si hago este gasto?
-Simula una compra, un préstamo o un nuevo gasto mensual y compara tu saldo futuro antes de comprometerte. Si te convence, agrégalo a tus gastos con un toque.
+Simula una compra, un préstamo o un gasto mensual nuevo y compara tu saldo futuro con y sin esa decisión. Si te convence, la agregas a tus gastos con un toque.
 
-TODO LO QUE PUEDES HACER CON AURA
+Qué más puedes hacer
 
-• Dile a Aura: registra tus gastos e ingresos por voz o texto, como se lo contarías a un amigo.
-• Tus gastos, sin el caos: fijos, variables, puntuales y a cuotas, ordenados y con vista por mes.
-• Presupuesto por categorías: ponle límites a tus gastos y mira cómo vas.
-• Salud financiera: un puntaje claro para saber cómo estás de un vistazo.
-• Cuentas con personas: quién te debe y a quién le debes, siempre claro.
-• Reportes de tu mes para entender en qué se va tu plata.
-• Arranca con lo que ya tienes: importa tu historial y exporta tus respaldos cuando quieras.
-• Avisos antes de que un mes se ponga en rojo.
-• Protege tu información con huella o reconocimiento facial.
+• Dile a Aura: escribe o dicta "gasté 12 en almuerzo y 3 en taxi" y se registran los dos.
+• Gastos fijos, variables, puntuales y a cuotas, cada uno contado como corresponde, y puedes revisar cualquier mes.
+• Presupuesto por categorías, con un aviso cuando te acercas al límite.
+• Cuentas con personas: quién te debe, a quién le debes y cuánto falta.
+• Reportes de tu mes para ver en qué se va tu plata.
+• Importa tu estado de cuenta o tu planilla en Excel o CSV, y exporta un respaldo cuando quieras.
+• Protege la app con tu huella o con reconocimiento facial.
+• Salud financiera (Pro): un puntaje con lo que lo sube, lo que lo baja y consejos.
 
-TU INFORMACIÓN, CUIDADA
+Tus datos
 
-Tus datos viajan cifrados y no se venden a nadie. Puedes borrar tu cuenta y todos tus datos cuando quieras desde la app.
+Tus datos viajan cifrados y no se venden. Puedes borrar tu cuenta y todos tus datos desde la app, en Perfil.
 
-Aura es una herramienta informativa para organizar tus finanzas personales. No ofrece préstamos, no mueve tu dinero y no reemplaza la asesoría de un profesional financiero.
+Aura es una herramienta para organizar tus finanzas personales. No presta dinero, no hace pagos, no se conecta a tu banco y no reemplaza la asesoría de un profesional financiero.
 
-Algunas funciones avanzadas, como la proyección de largo plazo, requieren el plan Pro.
+Algunas funciones, como la proyección de largo plazo y el puntaje de salud financiera, son del plan Pro.
 
 Cuidamos tu plata, para que tú vivas tranquilo.
 ```
