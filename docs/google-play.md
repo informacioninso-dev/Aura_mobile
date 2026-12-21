@@ -88,7 +88,7 @@ Cuidamos tu plata, para que tú vivas tranquilo.
 
 | Elemento | Requisito | Estado |
 |---|---|---|
-| Ícono | PNG 512×512, 32 bits, máx. 1 MB | Usar `front/public/icon-512.png` |
+| Ícono | PNG 512×512, 32 bits, máx. 1 MB | ✅ `docs/play/icon-512.png` (el de `front/public` es de 24 bits, sin alfa) |
 | Gráfico de funciones | PNG/JPG **1024×500**, obligatorio | ✅ `docs/play/feature-graphic.png` |
 | Capturas de teléfono | Mín. 2, ideal 4–8. Lados entre 320 y 3840 px y **el lado largo no puede pasar del doble del corto** | Pendiente (ver §6) |
 
