@@ -126,15 +126,17 @@ Base (revisada en el código, dic 2026): la app no usa SDKs de analítica, anunc
 | ¿Recopila o comparte datos de usuario? | **Sí** (recopila) |
 | ¿Los datos se cifran en tránsito? | **Sí** (HTTPS) |
 | ¿Se puede pedir borrar los datos? | **Sí** → `https://aura.binnso.com/eliminar-cuenta` |
+| ¿Se pueden borrar algunos datos sin eliminar la cuenta? | **Sí** → `https://aura.binnso.com/eliminar-cuenta#borrar-datos` |
 
-Tipos de datos (todos **recopilados**, ninguno **compartido**: los proveedores que procesan por nosotros, como el servicio de transcripción, no cuentan como "compartir"; ninguno es **efímero**):
+Tipos de datos (todos **recopilados**, ninguno **compartido**: los proveedores que procesan por nosotros, como el servicio de transcripción, no cuentan como "compartir"; solo el audio es **efímero**):
 
 | Categoría → tipo | ¿Obligatorio? | Finalidad |
 |---|---|---|
 | Información personal → **Nombre** | Obligatorio | Funcionalidad de la app; Administración de la cuenta |
+| Información personal → **ID de usuario** (el de la cuenta) | Obligatorio | Funcionalidad de la app; Administración de la cuenta |
 | Información personal → **Dirección de correo electrónico** | Obligatorio | Funcionalidad de la app; Administración de la cuenta; Comunicaciones del desarrollador |
 | Información financiera → **Otra información financiera** (ingresos, gastos, cuotas, presupuestos) | Obligatorio | Funcionalidad de la app |
-| Audio → **Grabaciones de voz o sonido** ("Dile a Aura") | Opcional | Funcionalidad de la app |
+| Audio → **Grabaciones de voz o sonido** ("Dile a Aura") | Opcional · **efímero** (el servidor no guarda el audio: lo transcribe y lo descarta) | Funcionalidad de la app |
 | Archivos y documentos → **Archivos y documentos** (importar respaldo) | Opcional | Funcionalidad de la app |
 
 No declarar: ubicación, contactos, fotos, identificadores de dispositivo, historial web, salud, mensajes, actividad en apps, diagnóstico.
