@@ -150,7 +150,7 @@ No declarar: ubicación, contactos, fotos, identificadores de dispositivo, histo
 
 ## 5. Pendientes antes de enviar a revisión
 
-- [ ] Crear la **cuenta demo en prod** con datos (y no borrarla nunca) — §6.
+- [x] Cuenta demo en prod: `revision@binnso.com` (2026-12-22, `sembrar_cuenta_demo`; Pro de cortesía). El buzón no existe a propósito: la contraseña solo está en el gestor (no se puede recuperar por correo). Antes de cada revisión: `--refrescar`.
 - [x] Gráfico de funciones 1024×500.
 - [ ] Capturas del teléfono — §6.
 - [x] Revisión técnica del manifiesto (permisos, backup, ícono de notificación) — 2026-12-21.
