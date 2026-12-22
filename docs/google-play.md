@@ -157,7 +157,7 @@ No declarar: ubicación, contactos, fotos, identificadores de dispositivo, histo
 - [ ] Probar el APK `preview` en un teléfono real (no Expo Go): login, Dile a Aura por voz, huella, importar/exportar, una notificación, y los formularios (modales) con **navegación de 3 botones**, para que el botón Guardar no quede debajo de la barra.
 - [ ] Credenciales de la cuenta demo en el formulario "Acceso a la app" (**no** commitearlas aquí: van en el gestor de contraseñas).
 - [x] Build `production` (.aab): 1.4.0 (versionCode 2), 2026-12-22, commit `cfe75dc`, build `31c9cea7`.
-- [ ] Primera subida **manual** del `.aab` a Prueba interna.
+- [x] App creada en Play Console (`com.binnso.aura`, es-419, gratis, protección automática activada) y **2 (1.4.0) publicada en Prueba interna** el 2026-12-22 (lista de testers "Equipo BINNSO"). Mientras no esté la ficha, Play la muestra como "com.binnso.aura (unreviewed)".
 - [ ] Quitar `react-native-webview` de `package.json` (no se usa en `src/`; solo suma peso al APK) — opcional.
 
 ---
