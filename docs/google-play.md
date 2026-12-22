@@ -156,7 +156,8 @@ No declarar: ubicación, contactos, fotos, identificadores de dispositivo, histo
 - [x] Revisión técnica del manifiesto (permisos, backup, ícono de notificación) — 2026-12-21.
 - [ ] Probar el APK `preview` en un teléfono real (no Expo Go): login, Dile a Aura por voz, huella, importar/exportar, una notificación, y los formularios (modales) con **navegación de 3 botones**, para que el botón Guardar no quede debajo de la barra.
 - [ ] Credenciales de la cuenta demo en el formulario "Acceso a la app" (**no** commitearlas aquí: van en el gestor de contraseñas).
-- [ ] Build `production` (.aab) → primera subida **manual** a Prueba interna.
+- [x] Build `production` (.aab): 1.4.0 (versionCode 2), 2026-12-22, commit `cfe75dc`, build `31c9cea7`.
+- [ ] Primera subida **manual** del `.aab` a Prueba interna.
 - [ ] Quitar `react-native-webview` de `package.json` (no se usa en `src/`; solo suma peso al APK) — opcional.
 
 ---
