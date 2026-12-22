@@ -175,11 +175,11 @@ const fab = StyleSheet.create({
     width: 58, height: 58, borderRadius: 29,
     backgroundColor: colors.primaryStrong,
     justifyContent: 'center', alignItems: 'center',
-    shadowColor: colors.primary, shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.5, shadowRadius: 10, elevation: 10,
+    shadowColor: '#000', shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35, shadowRadius: 10, elevation: 10,
   },
   btnActive: { backgroundColor: colors.primary },
-  icon: { fontSize: 22, color: colors.text },
+  icon: { fontSize: 22, color: colors.onPrimary },
 })
 
 // Íconos vectoriales: los emoji no toman el color activo de la barra (la
@@ -201,7 +201,7 @@ function MainTabs() {
         headerShown: false,
         tabBarStyle: {
           backgroundColor: colors.bg,
-          borderTopColor: 'rgba(196,135,246,0.15)',
+          borderTopColor: 'rgba(255,255,255,0.08)',
           height: baseHeight + insets.bottom,
         },
         tabBarActiveTintColor: colors.primary,

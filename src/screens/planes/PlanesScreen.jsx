@@ -91,7 +91,7 @@ const s = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.04)', borderRadius: 18, padding: 20,
     borderWidth: 1.5, borderColor: colors.border, marginBottom: 16, position: 'relative',
   },
-  cardActual: { borderColor: 'rgba(196,135,246,0.5)', backgroundColor: 'rgba(196,135,246,0.08)' },
+  cardActual: { borderColor: 'rgba(95,211,181,0.5)', backgroundColor: 'rgba(95,211,181,0.08)' },
   badge: {
     position: 'absolute', top: 14, right: 14, backgroundColor: colors.borderAccent,
     borderRadius: 20, paddingHorizontal: 10, paddingVertical: 3,

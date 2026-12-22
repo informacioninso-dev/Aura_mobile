@@ -51,7 +51,7 @@
         "expo-notifications",
         {
           "icon": "./assets/android-icon-monochrome.png",
-          "color": "#C487F6"
+          "color": "#04A781"
         }
       ],
       [
@@ -106,7 +106,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0F172A"
+      "backgroundColor": "#06182C"
     },
     "extra": {
       "eas": {

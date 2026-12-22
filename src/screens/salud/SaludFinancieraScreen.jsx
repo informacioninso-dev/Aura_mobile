@@ -245,7 +245,7 @@ const s = StyleSheet.create({
   barBg: { height: 5, backgroundColor: colors.border, borderRadius: 3, overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 3 },
 
-  consejosCard: { backgroundColor: 'rgba(196,135,246,0.08)', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: 'rgba(196,135,246,0.25)', gap: 8 },
+  consejosCard: { backgroundColor: 'rgba(95,211,181,0.08)', borderRadius: 12, padding: 14, borderWidth: 1, borderColor: 'rgba(95,211,181,0.25)', gap: 8 },
   consejosTitle: { color: colors.primary, fontSize: 13, fontWeight: '700', marginBottom: 2 },
   consejoRow: { flexDirection: 'row', gap: 8 },
   consejoBullet: { color: colors.primary, fontSize: 13, lineHeight: 18 },

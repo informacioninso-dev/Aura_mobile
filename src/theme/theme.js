@@ -3,10 +3,19 @@
 // desalineándose entre sí; ahora se ajustan aquí una vez y aplican en toda la app.
 
 export const colors = {
-  bg: '#0F172A',
-  primary: '#C487F6',
-  primaryStrong: '#8B5CF6',
-  success: '#10B981',
+  // Paleta del logo (2026-12-22), la misma de la web en modo oscuro: azul marino
+  // en vez del pizarra #0F172A de Tailwind y verde agua en vez del lila.
+  bg: '#06182C',
+  // Acento: enlaces, selección, íconos activos.
+  primary: '#5FD3B5',
+  // Botón principal: verde del logo con texto azul marino (blanco no llega a 4.5:1).
+  primaryStrong: '#04A781',
+  onPrimary: '#001A35',
+  // Línea del saldo en las gráficas: distinta del verde de "entra".
+  saldo: '#8FC1EE',
+  // Fondo de las hojas que suben desde abajo.
+  sheet: '#0E2540',
+  success: '#3DCB9A',
   danger: '#F87171',
 
   text: '#fff',
@@ -24,9 +33,9 @@ export const colors = {
   warning: '#FBBF24',
   orange: '#FB923C',
   // Bordes semánticos: el color indica de qué es la tarjeta.
-  borderIncome: 'rgba(16,185,129,0.2)',
+  borderIncome: 'rgba(61,203,154,0.2)',
   borderExpense: 'rgba(248,113,113,0.2)',
-  borderAccent: 'rgba(196,135,246,0.2)',
+  borderAccent: 'rgba(95,211,181,0.2)',
 }
 
 export const radius = { sm: 12, md: 14, lg: 16, xl: 20 }

@@ -298,7 +298,7 @@ export default function AsistenteScreen() {
       ) : (
         <>
           <Text style={s.confirmLabel}>Revisa y edita si hace falta:</Text>
-          <View style={[s.card, { borderColor: esGasto ? 'rgba(248,113,113,0.3)' : 'rgba(16,185,129,0.3)' }]}>
+          <View style={[s.card, { borderColor: esGasto ? 'rgba(248,113,113,0.3)' : 'rgba(61,203,154,0.3)' }]}>
             <Text style={[s.tipo, { color: esGasto ? colors.danger : colors.success }]}>{TIPO_LABELS[parsed.tipo]}</Text>
 
             <Text style={s.fieldLabel}>Descripción</Text>
@@ -359,7 +359,7 @@ const s = StyleSheet.create({
   content: { padding: 20, paddingBottom: 40 },
   center: { justifyContent: 'center', alignItems: 'center' },
   micSection: { alignItems: 'center', marginBottom: 24, gap: 12 },
-  micBtn: { width: 88, height: 88, borderRadius: 44, backgroundColor: 'rgba(139,92,246,0.2)', borderWidth: 2, borderColor: colors.primaryStrong, justifyContent: 'center', alignItems: 'center' },
+  micBtn: { width: 88, height: 88, borderRadius: 44, backgroundColor: 'rgba(4,167,129,0.2)', borderWidth: 2, borderColor: colors.primaryStrong, justifyContent: 'center', alignItems: 'center' },
   micBtnActive: { backgroundColor: colors.borderExpense, borderColor: colors.danger },
   micIcon: { fontSize: 36 },
   micLabel: { color: colors.textMuted, fontSize: 13 },
@@ -370,7 +370,7 @@ const s = StyleSheet.create({
   btn: { backgroundColor: colors.primaryStrong, borderRadius: 12, padding: 15, alignItems: 'center' },
   btnFlex: { flex: 2 },
   btnDisabled: { opacity: 0.4 },
-  btnText: { color: colors.text, fontWeight: '700', fontSize: 16 },
+  btnText: { color: colors.onPrimary, fontWeight: '700', fontSize: 16 },
   btnSecondary: { flex: 1, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)', borderRadius: 12, padding: 15, alignItems: 'center', marginRight: 10 },
   btnSecondaryText: { color: 'rgba(255,255,255,0.6)', fontWeight: '600' },
   confirmLabel: { color: colors.textMuted, fontSize: 13, marginBottom: 12 },
@@ -382,9 +382,9 @@ const s = StyleSheet.create({
   fieldLabel: { color: colors.textFaint, fontSize: 11, marginBottom: 4 },
   fieldInput: { backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', borderRadius: 8, padding: 10, color: colors.text, fontSize: 14, marginBottom: 10 },
   chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)', backgroundColor: colors.surface },
-  chipActive: { backgroundColor: colors.primaryStrong, borderColor: colors.primaryStrong },
+  chipActive: { backgroundColor: 'rgba(95,211,181,0.16)', borderColor: colors.primary },
   chipText: { color: 'rgba(255,255,255,0.5)', fontSize: 12 },
-  chipTextActive: { color: colors.text, fontWeight: '600' },
+  chipTextActive: { color: colors.primary, fontWeight: '600' },
   error: { color: colors.danger, fontSize: 13, marginBottom: 10 },
   row: { flexDirection: 'row' },
   exitoText: { color: colors.success, fontSize: 20, fontWeight: '700', marginTop: 12 },

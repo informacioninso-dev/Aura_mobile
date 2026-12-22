@@ -754,7 +754,7 @@ export default function DashboardScreen({ navigation }) {
                 <Text style={s.link}>Ver y simular ›</Text>
               </View>
               <View style={s.projRow}>
-                <Text style={[s.projValue, { color: projCierre >= 0 ? colors.primary : colors.danger }]}>{formatMoney(projCierre)}</Text>
+                <Text style={[s.projValue, { color: projCierre >= 0 ? colors.saldo : colors.danger }]}>{formatMoney(projCierre)}</Text>
                 <Text style={s.projWhen}>al cierre de {projLast?.label}</Text>
               </View>
               <Sparkline values={series.map((p) => Number(p.closing_balance ?? 0))} height={44} />
@@ -862,7 +862,7 @@ function Sparkline({ values, height = 44, muted = false }) {
   const y = (v) => pad + (1 - (v - min) / range) * (height - pad * 2)
   const line = pts.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
   const area = `${line} L${width},${height} L0,${height} Z`
-  const stroke = muted ? colors.textFaint : colors.primary
+  const stroke = muted ? colors.textFaint : colors.saldo
   return (
     <View style={{ height, marginTop: 6 }} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       {width > 0 ? (
@@ -1043,7 +1043,7 @@ const s = StyleSheet.create({
   // Héroe
   hero: {
     borderRadius: 18, padding: 16, borderWidth: 1,
-    backgroundColor: 'rgba(16,185,129,0.08)', borderColor: 'rgba(16,185,129,0.25)',
+    backgroundColor: 'rgba(61,203,154,0.08)', borderColor: 'rgba(61,203,154,0.25)',
   },
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   heroLabel: { color: 'rgba(255,255,255,0.7)', fontSize: 14, fontWeight: '600', flexShrink: 1 },
@@ -1066,7 +1066,7 @@ const s = StyleSheet.create({
   // Detalle
   segmented: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 10, padding: 3, marginBottom: 12 },
   segBtn: { flex: 1, paddingVertical: 7, borderRadius: 8, alignItems: 'center' },
-  segBtnOn: { backgroundColor: 'rgba(196,135,246,0.18)' },
+  segBtnOn: { backgroundColor: 'rgba(95,211,181,0.18)' },
   segText: { color: colors.textMuted, fontSize: 13, fontWeight: '700' },
   segTextOn: { color: colors.primary },
   breakdown: { gap: 6, marginBottom: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
@@ -1113,7 +1113,7 @@ const s = StyleSheet.create({
   projOutlookMore: { color: 'rgba(255,255,255,0.4)', fontSize: 12, textAlign: 'center', marginTop: 2 },
 
   // Cuenta nueva
-  onbCard: { borderColor: 'rgba(16,185,129,0.28)' },
+  onbCard: { borderColor: 'rgba(61,203,154,0.28)' },
   onbTrack: { height: 5, borderRadius: 999, backgroundColor: colors.border, overflow: 'hidden', marginBottom: 4 },
   onbFill: { height: '100%', backgroundColor: colors.success, borderRadius: 999 },
   paso: { flexDirection: 'row', gap: 12, paddingVertical: 12 },
@@ -1136,9 +1136,9 @@ const s = StyleSheet.create({
   ahorroPrefix: { color: colors.textMuted, fontSize: 15, fontWeight: '600', marginRight: 4 },
   ahorroInput: { flex: 1, paddingVertical: 10, color: colors.text, fontSize: 15 },
   btnPrimary: { backgroundColor: colors.primaryStrong, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 11, alignItems: 'center', justifyContent: 'center', minWidth: 92 },
-  btnPrimaryText: { color: colors.text, fontSize: 14, fontWeight: '800' },
+  btnPrimaryText: { color: colors.onPrimary, fontSize: 14, fontWeight: '800' },
   btnOff: { opacity: 0.4 },
-  btnGhost: { borderWidth: 1, borderColor: 'rgba(196,135,246,0.35)', backgroundColor: 'rgba(196,135,246,0.08)', borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
+  btnGhost: { borderWidth: 1, borderColor: 'rgba(95,211,181,0.35)', backgroundColor: 'rgba(95,211,181,0.08)', borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
   btnGhostText: { color: colors.primary, fontSize: 13, fontWeight: '700' },
   lockCard: { overflow: 'hidden' },
   lockVeil: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 },

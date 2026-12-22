@@ -94,7 +94,7 @@ const s = StyleSheet.create({
     gap: 14,
     backgroundColor: 'rgba(255,255,255,0.04)',
     borderWidth: 1,
-    borderColor: 'rgba(196,135,246,0.15)',
+    borderColor: 'rgba(95,211,181,0.15)',
     borderRadius: 16,
     padding: 14,
     marginBottom: 16,

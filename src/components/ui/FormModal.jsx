@@ -138,7 +138,7 @@ export default function FormModal({ visible, onClose, onSave, title, fields, ini
 
 const s = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: '#0F1B35', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36, maxHeight: '90%' },
+  sheet: { backgroundColor: colors.sheet, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36, maxHeight: '90%' },
   handle: { width: 40, height: 4, backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: 2, alignSelf: 'center', marginBottom: 16 },
   title: { color: colors.text, fontSize: 18, fontWeight: '700', marginBottom: 20 },
   field: { marginBottom: 16 },
@@ -146,12 +146,12 @@ const s = StyleSheet.create({
   input: { backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', borderRadius: 10, padding: 12, color: colors.text, fontSize: 15 },
   chips: { flexDirection: 'row', gap: 8 },
   chip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)', backgroundColor: colors.surface },
-  chipActive: { backgroundColor: colors.primaryStrong, borderColor: colors.primaryStrong },
+  chipActive: { backgroundColor: 'rgba(95,211,181,0.16)', borderColor: colors.primary },
   chipText: { color: 'rgba(255,255,255,0.5)', fontSize: 13 },
-  chipTextActive: { color: colors.text, fontWeight: '600' },
+  chipTextActive: { color: colors.primary, fontWeight: '600' },
   actions: { flexDirection: 'row', gap: 12, marginTop: 20 },
   btnCancel: { flex: 1, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)', borderRadius: 12, padding: 14, alignItems: 'center' },
   btnCancelText: { color: 'rgba(255,255,255,0.5)', fontWeight: '600' },
   btnSave: { flex: 2, backgroundColor: colors.primaryStrong, borderRadius: 12, padding: 14, alignItems: 'center' },
-  btnSaveText: { color: colors.text, fontWeight: '700', fontSize: 15 },
+  btnSaveText: { color: colors.onPrimary, fontWeight: '700', fontSize: 15 },
 })

@@ -2,7 +2,7 @@
 
 > Memoria del proyecto que **viaja con el repo**. Cómo mantenerla: ver [AGENTS.md](AGENTS.md).
 > **Repo git PROPIO** y autocontenido — a futuro será un proyecto separado del backend/web, así que esta memoria NO depende de la del repo principal.
-> Mantenerla **curada y corta** (se lee cada sesión). Última actualización: **2026-12-21**.
+> Mantenerla **curada y corta** (se lee cada sesión). Última actualización: **2026-12-22**.
 
 ## 1. Qué es
 App móvil de Aura (finanzas personales), **Expo / React Native**. Repo `informacioninso-dev/Aura_mobile`, rama `main`. Consume la **API de PRODUCCIÓN**: `https://aura.binnso.com/api/` (`src/api/client.js`) — **no hay backend local propio**; se prueba contra prod.
@@ -34,7 +34,7 @@ Expo y React Native cambian **mucho** entre versiones; romper la matriz de compa
 
 ## 5. Convenciones / UX
 - 🎯 **Prioridad de producto: la app móvil es la puerta de entrada de clientes y debe poder ser la ÚNICA app que use la gente** (no un acompañante de la web). Su UX/UI tiene que ser la mejor de Aura: sentirse nativa, rápida y cuidada. Toda feature nueva debe pensarse primero para móvil.
-- Design tokens en `src/theme/theme.js` → usar `colors.*`, **no hardcodear** colores. `ScreenHeader` único; safe-area vía hook `useTopInset`. Español, **tuteo**.
+- Design tokens en `src/theme/theme.js` → usar `colors.*`, **no hardcodear** colores. **Paleta del logo (desde 2026-12-22, = web en modo oscuro)**: fondo azul marino `bg #06182C`, hojas `sheet #0E2540`, acento `primary #5FD3B5` (enlaces, seleccionado), botón principal `primaryStrong #04A781` (verde del logo) con texto **`onPrimary #001A35`** (blanco sobre ese verde no da contraste), línea de saldo `saldo #8FC1EE`, verde de ingresos `success #3DCB9A`. El rojo `danger #F87171` **no se cambia** (pedido del usuario); botones de eliminar con texto blanco. Seleccionado = tono suave del acento, no relleno. Nada de morado (`#C487F6`/`#8B5CF6`) ni pizarra `#0F172A`: eran los de Tailwind y hacían ver la app "de IA". Sombras de los FAB en negro, sin brillo de color. `ScreenHeader` único; safe-area vía hook `useTopInset`. Español, **tuteo**.
 - Commits **SIN coautoría**. El **remoto es la fuente de verdad** (se trabaja desde varias máquinas).
 
 ## 6. Estado y pendientes
@@ -47,6 +47,7 @@ Expo y React Native cambian **mucho** entre versiones; romper la matriz de compa
 - **Copy (Ecuador)**: mismas reglas que la web — tuteo (nunca voseo), "registrar" (no "cargar"), "contraseña" (no "clave"), plan "Gratis" (no "Free"), errores "No pudimos … Intenta de nuevo.", sin "correctamente", "gastos a cuotas" (no "diferidos") en textos visibles. El asistente se llama **"Dile a Aura"**. Al cambiar un texto en la web, replicarlo aquí (y viceversa).
 
 ## 7. Novedades (changelog — agregar arriba)
+- **2026-12-22** — **Paleta del logo en toda la app** (igual a la web logueada en oscuro): fuera el pizarra `#0F172A` y el lila; botones verdes del logo con texto azul marino, pestañas y chips seleccionados con tono suave, saldo en celeste, FAB sin brillo de color. `app.json`: splash `#06182C` y notificaciones `#04A781`. El rojo quedó igual. Requiere build nuevo.
 - **2026-12-22** — Gráfica de Proyección con dos vistas, como la web: **"Entra y sale"** (por defecto: ingresos en verde y gastos en rojo de cada mes, sólido lo real y punteado lo proyectado) y **"Saldo"** (la línea de cierre). Van separadas porque el saldo de varios años aplasta los montos mensuales en la misma escala; con una simulación activa se fuerza "Saldo". Diferencia con la web: en modo avanzado la web dibuja en verde el *disponible* (saldo anterior + ingresos); el móvil, el ingreso del mes (el saldo ya tiene su vista).
 - **2026-12-21** — **Fuente de marca Schibsted Grotesk en toda la app** (componente `Typography`, 26 archivos migrados, regla nueva en `verificar`). Gráfico de funciones regenerado con la fuente nueva y sin degradados. Requiere build nuevo.
 - **2026-12-21** — Descripción de la ficha de Play (`docs/google-play.md` §2) reescrita con la skill `landing-aura` del repo principal (sin "sin estrés", "sin el caos" ni títulos en mayúsculas; Pro = proyección larga y puntaje de salud). Al publicar, sumar "Android" a `operatingSystem` en `front/index.html`.

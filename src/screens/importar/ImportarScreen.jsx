@@ -388,12 +388,12 @@ const s = StyleSheet.create({
   cardIcon: { fontSize: 22 },
   cardTitle: { color: colors.text, fontWeight: '600', fontSize: 14 },
   cardHint: { color: colors.textFaint, fontSize: 12, marginTop: 2 },
-  cardArrow: { color: 'rgba(196,135,246,0.6)', fontSize: 22 },
+  cardArrow: { color: 'rgba(95,211,181,0.6)', fontSize: 22 },
   primaryBtn: {
     backgroundColor: colors.primaryStrong, borderRadius: 14, paddingVertical: 14,
     alignItems: 'center', justifyContent: 'center', marginTop: 8,
   },
-  primaryBtnText: { color: colors.text, fontWeight: '700', fontSize: 15 },
+  primaryBtnText: { color: colors.onPrimary, fontWeight: '700', fontSize: 15 },
   secondaryBtn: {
     backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 14, paddingVertical: 14, paddingHorizontal: 20,
     alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
@@ -403,7 +403,7 @@ const s = StyleSheet.create({
   errorMsg: { color: colors.danger, fontSize: 13, marginBottom: 8 },
   asesorBox: {
     marginTop: 20, paddingTop: 16,
-    borderTopWidth: 1, borderTopColor: 'rgba(196,135,246,0.25)',
+    borderTopWidth: 1, borderTopColor: 'rgba(95,211,181,0.25)',
   },
   asesorTag: { color: colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 0.6, marginBottom: 6 },
   asesorHint: { color: colors.textFaint, fontSize: 12, lineHeight: 17, marginBottom: 12 },
@@ -431,7 +431,7 @@ const s = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center',
   },
   checkboxOn: { backgroundColor: colors.primaryStrong, borderColor: colors.primaryStrong },
-  checkboxMark: { color: colors.text, fontSize: 12, fontWeight: '700' },
+  checkboxMark: { color: colors.onPrimary, fontSize: 12, fontWeight: '700' },
   filaDesc: { color: colors.text, fontWeight: '600', fontSize: 13 },
   filaMeta: { color: colors.textFaint, fontSize: 11, marginTop: 2, textTransform: 'capitalize' },
   filaMonto: { fontWeight: '700', fontSize: 13 },

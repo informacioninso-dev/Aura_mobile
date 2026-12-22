@@ -92,7 +92,7 @@ export default function PerfilScreen({ navigation }) {
             <Switch
               value={habilitado}
               onValueChange={toggleHabilitado}
-              trackColor={{ false: 'rgba(255,255,255,0.1)', true: 'rgba(139,92,246,0.5)' }}
+              trackColor={{ false: 'rgba(255,255,255,0.1)', true: 'rgba(4,167,129,0.5)' }}
               thumbColor={habilitado ? colors.primaryStrong : colors.textMuted}
             />
           </View>
@@ -123,7 +123,7 @@ export default function PerfilScreen({ navigation }) {
             <TextInput style={s.input} placeholder="Tu contraseña" placeholderTextColor="rgba(255,255,255,0.3)" secureTextEntry value={deletePass} onChangeText={setDeletePass} />
             {deleteMsg ? <Text style={[s.msg, { color: colors.danger }]}>{deleteMsg}</Text> : null}
             <TouchableOpacity style={[s.btn, s.btnDanger]} onPress={confirmarEliminacion} disabled={loading}>
-              {loading ? <ActivityIndicator color={colors.text} /> : <Text style={s.btnText}>Eliminar mi cuenta</Text>}
+              {loading ? <ActivityIndicator color={colors.text} /> : <Text style={[s.btnText, s.btnTextDanger]}>Eliminar mi cuenta</Text>}
             </TouchableOpacity>
           </View>
         )}
@@ -153,14 +153,14 @@ const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 16, paddingBottom: 40, alignItems: 'center' },
   avatar: { width: 80, height: 80, borderRadius: 40, backgroundColor: colors.primaryStrong, justifyContent: 'center', alignItems: 'center', marginBottom: 12 },
-  avatarText: { color: colors.text, fontSize: 32, fontWeight: '700' },
+  avatarText: { color: colors.onPrimary, fontSize: 32, fontWeight: '700' },
   nombre: { color: colors.text, fontSize: 18, fontWeight: '700', marginBottom: 4 },
   email: { color: colors.textMuted, fontSize: 14, marginBottom: 10 },
-  planBadge: { backgroundColor: 'rgba(196,135,246,0.12)', borderRadius: 20, paddingHorizontal: 16, paddingVertical: 5, marginBottom: 28 },
+  planBadge: { backgroundColor: 'rgba(95,211,181,0.12)', borderRadius: 20, paddingHorizontal: 16, paddingVertical: 5, marginBottom: 28 },
   planText: { fontSize: 13, fontWeight: '700' },
   secciones: { width: '100%', gap: 2, marginBottom: 24 },
   menuItem: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: 12, padding: 14, gap: 12 },
-  menuItemActive: { backgroundColor: 'rgba(139,92,246,0.15)', borderWidth: 1, borderColor: 'rgba(139,92,246,0.3)' },
+  menuItemActive: { backgroundColor: 'rgba(4,167,129,0.15)', borderWidth: 1, borderColor: 'rgba(4,167,129,0.3)' },
   menuIcon: { fontSize: 18 },
   menuLabel: { flex: 1, color: colors.text, fontSize: 15 },
   menuArrow: { color: 'rgba(255,255,255,0.3)', fontSize: 16 },
@@ -168,7 +168,8 @@ const s = StyleSheet.create({
   input: { backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', borderRadius: 10, padding: 12, color: colors.text, fontSize: 14 },
   msg: { fontSize: 13 },
   btn: { backgroundColor: colors.primaryStrong, borderRadius: 10, padding: 12, alignItems: 'center' },
-  btnText: { color: colors.text, fontWeight: '700' },
+  btnTextDanger: { color: '#FFFFFF' },
+  btnText: { color: colors.onPrimary, fontWeight: '700' },
   btnDanger: { backgroundColor: colors.danger },
   deleteText: { color: colors.textMuted, fontSize: 13, lineHeight: 19 },
   logoutBtn: { backgroundColor: 'rgba(248,113,113,0.1)', borderWidth: 1, borderColor: 'rgba(248,113,113,0.25)', borderRadius: 12, paddingVertical: 14, paddingHorizontal: 32, marginBottom: 20 },

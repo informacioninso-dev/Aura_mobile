@@ -167,8 +167,8 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
           <Svg width={width} height={H}>
             <Defs>
               <LinearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor={colors.primary} stopOpacity="0.28" />
-                <Stop offset="1" stopColor={colors.primary} stopOpacity="0" />
+                <Stop offset="0" stopColor={colors.saldo} stopOpacity="0.28" />
+                <Stop offset="1" stopColor={colors.saldo} stopOpacity="0" />
               </LinearGradient>
               <LinearGradient id="area-ingresos" x1="0" y1="0" x2="0" y2="1">
                 <Stop offset="0" stopColor={colors.success} stopOpacity="0.22" />
@@ -194,8 +194,8 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
             ))}
 
             {modo === 'saldo' && area ? <Path d={area} fill="url(#area)" /> : null}
-            {modo === 'saldo' && realPath ? <Path d={realPath} stroke={colors.primary} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" /> : null}
-            {modo === 'saldo' && projPath ? <Path d={projPath} stroke={colors.primary} strokeWidth={2.5} fill="none" strokeDasharray="6 4" strokeLinejoin="round" strokeLinecap="round" opacity={hasSim ? 0.55 : 1} /> : null}
+            {modo === 'saldo' && realPath ? <Path d={realPath} stroke={colors.saldo} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" /> : null}
+            {modo === 'saldo' && projPath ? <Path d={projPath} stroke={colors.saldo} strokeWidth={2.5} fill="none" strokeDasharray="6 4" strokeLinejoin="round" strokeLinecap="round" opacity={hasSim ? 0.55 : 1} /> : null}
             {simPath ? <Path d={simPath} stroke={simColor} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" /> : null}
 
             {currentIdx >= 0 ? (
@@ -213,7 +213,7 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
                     <Circle cx={x(selIdx)} cy={y(sel.gastos)} r={5} fill={colors.danger} stroke={colors.bg} strokeWidth={2} />
                   </>
                 ) : (
-                  <Circle cx={x(selIdx)} cy={y(sel.balance)} r={5.5} fill={colors.primary} stroke={colors.bg} strokeWidth={2} />
+                  <Circle cx={x(selIdx)} cy={y(sel.balance)} r={5.5} fill={colors.saldo} stroke={colors.bg} strokeWidth={2} />
                 )}
                 {hasSim && sel.simBalance != null ? (
                   <Circle cx={x(selIdx)} cy={y(sel.simBalance)} r={5.5} fill={simColor} stroke={colors.bg} strokeWidth={2} />
@@ -245,7 +245,7 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
             <View style={s.legendItem}><View style={[s.legendLine, { backgroundColor: colors.danger }]} /><Text style={s.legendText}>Sale</Text></View>
           </>
         ) : (
-          <View style={s.legendItem}><View style={[s.legendLine, { backgroundColor: colors.primary }]} /><Text style={s.legendText}>Tu saldo</Text></View>
+          <View style={s.legendItem}><View style={[s.legendLine, { backgroundColor: colors.saldo }]} /><Text style={s.legendText}>Tu saldo</Text></View>
         )}
         {hasSim ? <View style={s.legendItem}><View style={[s.legendLine, { backgroundColor: simColor }]} /><Text style={s.legendText}>Con el cambio</Text></View> : null}
         <Text style={s.legendHint}>Punteado: proyectado</Text>
@@ -256,7 +256,7 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
 
 const s = StyleSheet.create({
   tooltip: {
-    backgroundColor: 'rgba(196,135,246,0.08)', borderWidth: 1, borderColor: 'rgba(196,135,246,0.2)',
+    backgroundColor: 'rgba(95,211,181,0.08)', borderWidth: 1, borderColor: 'rgba(95,211,181,0.2)',
     borderRadius: 14, padding: 12, marginBottom: 10, gap: 6,
   },
   tooltipHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -271,7 +271,7 @@ const s = StyleSheet.create({
     borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
   },
   segBtn: { paddingVertical: 6, paddingHorizontal: 14, borderRadius: 999 },
-  segBtnOn: { backgroundColor: 'rgba(196,135,246,0.18)' },
+  segBtnOn: { backgroundColor: 'rgba(95,211,181,0.18)' },
   segText: { color: colors.textMuted, fontSize: 12, fontWeight: '700' },
   segTextOn: { color: colors.primary },
   legend: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 6, flexWrap: 'wrap' },

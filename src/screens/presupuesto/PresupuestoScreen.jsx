@@ -131,6 +131,6 @@ const s = StyleSheet.create({
   barBg: { height: 4, backgroundColor: colors.border, borderRadius: 2, overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 2 },
   empty: { color: 'rgba(255,255,255,0.3)', textAlign: 'center', marginTop: 40 },
-  fab: { position: 'absolute', bottom: 28, right: 20, width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primaryStrong, justifyContent: 'center', alignItems: 'center', shadowColor: colors.primaryStrong, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 8 },
-  fabText: { color: colors.text, fontSize: 28, fontWeight: '300', lineHeight: 32 },
+  fab: { position: 'absolute', bottom: 28, right: 20, width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primaryStrong, justifyContent: 'center', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 8 },
+  fabText: { color: colors.onPrimary, fontSize: 28, fontWeight: '300', lineHeight: 32 },
 })
