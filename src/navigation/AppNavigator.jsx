@@ -161,25 +161,28 @@ function MasNavigator() {
 function AuraTabButton({ onPress, accessibilityState }) {
   const focused = accessibilityState?.selected
   return (
-    <TouchableOpacity onPress={onPress} style={fab.wrap} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Dile a Aura">
+    <TouchableOpacity onPress={onPress} style={fab.wrap} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Dile a Aura" accessibilityState={{ selected: !!focused }}>
       <View style={[fab.btn, focused && fab.btnActive]}>
-        <Text style={fab.icon}>✦</Text>
+        <Ionicons name="mic" size={26} color={colors.onPrimary} />
       </View>
+      {/* tabBarButton reemplaza el botón entero: sin esto la pestaña no tenía nombre */}
+      <Text style={[fab.label, focused && fab.labelActive]} numberOfLines={1}>Dile a Aura</Text>
     </TouchableOpacity>
   )
 }
 
 const fab = StyleSheet.create({
-  wrap: { top: -20, justifyContent: 'center', alignItems: 'center', width: 70 },
+  wrap: { flex: 1, alignItems: 'center', justifyContent: 'flex-start' },
   btn: {
-    width: 58, height: 58, borderRadius: 29,
+    width: 58, height: 58, borderRadius: 29, marginTop: -22,
     backgroundColor: colors.primaryStrong,
     justifyContent: 'center', alignItems: 'center',
     shadowColor: '#000', shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35, shadowRadius: 10, elevation: 10,
   },
   btnActive: { backgroundColor: colors.primary },
-  icon: { fontSize: 22, color: colors.onPrimary },
+  label: { fontFamily: FONT_FAMILY, fontSize: 10.5, fontWeight: '600', marginTop: 4, color: colors.textMuted },
+  labelActive: { color: colors.primary },
 })
 
 // Íconos vectoriales: los emoji no toman el color activo de la barra (la
