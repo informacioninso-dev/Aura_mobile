@@ -23,7 +23,6 @@ import ProyeccionScreen from '../screens/proyeccion/ProyeccionScreen'
 import SimuladorScreen from '../screens/simulador/SimuladorScreen'
 import PerfilScreen from '../screens/perfil/PerfilScreen'
 import ImportarScreen from '../screens/importar/ImportarScreen'
-import ReportesScreen from '../screens/reportes/ReportesScreen'
 import PlanesScreen from '../screens/planes/PlanesScreen'
 import { colors } from '../theme/theme'
 
@@ -62,7 +61,6 @@ const MAS_SECCIONES = [
     items: [
       { icon: '🔮', label: 'Simulador', hint: '¿Qué pasa si...?', screen: 'Simulador' },
       { icon: '📥', label: 'Importar movimientos', hint: 'Desde tu banco', screen: 'Importar' },
-      { icon: '📄', label: 'Reportes', hint: 'Resúmenes y descargas', screen: 'Reportes' },
     ],
   },
   {
@@ -151,7 +149,6 @@ function MasNavigator() {
       <MasStack.Screen name="Presupuesto" component={PresupuestoScreen} />
       <MasStack.Screen name="Diferidos" component={DeferidosScreen} />
       <MasStack.Screen name="Importar" component={ImportarScreen} />
-      <MasStack.Screen name="Reportes" component={ReportesScreen} />
       <MasStack.Screen name="Planes" component={PlanesScreen} />
       <MasStack.Screen name="Perfil" component={PerfilScreen} />
     </MasStack.Navigator>

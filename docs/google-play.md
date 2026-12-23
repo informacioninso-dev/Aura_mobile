@@ -56,7 +56,6 @@ Qué más puedes hacer
 • Gastos fijos, variables, puntuales y a cuotas, cada uno contado como corresponde, y puedes revisar cualquier mes.
 • Presupuesto por categorías, con un aviso cuando te acercas al límite.
 • Cuentas con personas: quién te debe, a quién le debes y cuánto falta.
-• Reportes de tu mes para ver en qué se va tu plata.
 • Importa tu estado de cuenta o tu planilla en Excel o CSV, y exporta un respaldo cuando quieras.
 • Protege la app con tu huella o con reconocimiento facial.
 • Salud financiera (Pro): un puntaje con lo que lo sube, lo que lo baja y consejos.
