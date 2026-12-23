@@ -20,6 +20,7 @@ import PresupuestoScreen from '../screens/presupuesto/PresupuestoScreen'
 import SaludFinancieraScreen from '../screens/salud/SaludFinancieraScreen'
 import CobrosScreen from '../screens/cobros/CobrosScreen'
 import ProyeccionScreen from '../screens/proyeccion/ProyeccionScreen'
+import SimuladorScreen from '../screens/simulador/SimuladorScreen'
 import PerfilScreen from '../screens/perfil/PerfilScreen'
 import ImportarScreen from '../screens/importar/ImportarScreen'
 import ReportesScreen from '../screens/reportes/ReportesScreen'
@@ -148,7 +149,6 @@ function MasNavigator() {
       <MasStack.Screen name="SaludFinanciera" component={SaludFinancieraScreen} />
       <MasStack.Screen name="Cobros" component={CobrosScreen} />
       <MasStack.Screen name="Presupuesto" component={PresupuestoScreen} />
-      <MasStack.Screen name="Simulador" component={ProyeccionScreen} initialParams={{ simular: true }} />
       <MasStack.Screen name="Diferidos" component={DeferidosScreen} />
       <MasStack.Screen name="Importar" component={ImportarScreen} />
       <MasStack.Screen name="Reportes" component={ReportesScreen} />
@@ -247,6 +247,8 @@ export default function AppNavigator() {
           <>
             <Stack.Screen name="Main" component={MainTabs} />
             <Stack.Screen name="Proyeccion" component={ProyeccionScreen} />
+            {/* En el stack raíz: se abre igual desde Más y desde Proyección, a pantalla completa. */}
+            <Stack.Screen name="Simulador" component={SimuladorScreen} />
           </>
         ) : (
           <Stack.Group>

@@ -751,7 +751,7 @@ export default function DashboardScreen({ navigation }) {
             <TouchableOpacity style={s.card} activeOpacity={0.85} onPress={() => navigation.navigate('Proyeccion')}>
               <View style={s.cardHeader}>
                 <Text style={s.cardTitle}>Si sigues así</Text>
-                <Text style={s.link}>Ver y simular ›</Text>
+                <Text style={s.link}>Ver proyección ›</Text>
               </View>
               <View style={s.projRow}>
                 <Text style={[s.projValue, { color: projCierre >= 0 ? colors.saldo : colors.danger }]}>{formatMoney(projCierre)}</Text>

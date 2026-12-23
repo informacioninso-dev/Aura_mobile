@@ -193,7 +193,7 @@ Los pasos 0 a 3 de abajo son la alternativa a mano.
 | Gasto a cuotas | "Celular nuevo" $600 en 12 cuotas |
 | Cuentas con personas | "Andrés me debe" $25 · "Le debo a Sofi" $15 |
 | Presupuesto | Límites en Comida, Transporte y Entretenimiento (uno cerca del límite se ve bien) |
-| Simulador | Dejar listo: "Laptop" pago único $900 |
+| Simulador | Préstamo $900, 12 cuotas, tasa 16 %, tocar **Simular**; capturar la tarjeta **Resultado** ("Te alcanza", cuota y total). No tocar "Guardar en mis gastos" |
 
 Que el saldo quede **positivo y sano**: es lo que verá la gente en la tienda.
 
