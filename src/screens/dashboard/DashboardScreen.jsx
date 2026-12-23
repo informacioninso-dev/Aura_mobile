@@ -1052,7 +1052,7 @@ const s = StyleSheet.create({
   monthBtnOff: { opacity: 0.3 },
   monthText: { color: colors.text, fontSize: 13, fontWeight: '700', minWidth: 50, textAlign: 'center', textTransform: 'capitalize' },
   heroValueRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
-  heroValue: { fontSize: 36, fontWeight: '800', letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
+  heroValue: { fontSize: 36, fontWeight: '800', letterSpacing: -0.5 },
   heroProjected: { color: colors.warning, fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4 },
   segTrack: { flexDirection: 'row', height: 8, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.08)', marginTop: 12, marginBottom: 8 },
   heroLegend: { flexDirection: 'row', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' },

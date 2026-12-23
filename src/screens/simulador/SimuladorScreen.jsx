@@ -530,7 +530,7 @@ const s = StyleSheet.create({
   fact: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: 1, borderTopColor: colors.border, marginTop: -1 },
   factK: { color: colors.textMuted, fontSize: 14, flexShrink: 1 },
   factRight: { alignItems: 'flex-end' },
-  factV: { color: colors.text, fontSize: 16, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  factV: { color: colors.text, fontSize: 16, fontWeight: '700' },
   factHint: { color: colors.textMuted, fontSize: 12, marginTop: 2 },
   chartTitle: { color: colors.text, fontSize: 15, fontWeight: '700', marginTop: 6 },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 6 },

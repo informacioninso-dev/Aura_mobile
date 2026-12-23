@@ -240,7 +240,7 @@ const s = StyleSheet.create({
 
   summary: { paddingVertical: 4, gap: 2 },
   summaryLabel: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
-  summaryValue: { fontSize: 34, fontWeight: '800', letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
+  summaryValue: { fontSize: 34, fontWeight: '800', letterSpacing: -0.5 },
   summaryHint: { color: colors.textMuted, fontSize: 13 },
   lockedNote: { color: colors.textMuted, fontSize: 12 },
 

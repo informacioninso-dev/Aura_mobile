@@ -100,8 +100,15 @@ export default function BalanceChart({ points, selected, onSelect, onScrubChange
   const simWorse = hasSim && sel?.simBalance != null && sel.simBalance < sel.balance
   const simColor = hasSim && points.some((p) => p.simBalance != null && p.simBalance < 0) ? colors.danger : colors.success
 
-  // Pocas etiquetas: inicio, hoy y fin (más una en medio si hay espacio).
-  const labelIdx = [...new Set([0, currentIdx, Math.round((n - 1) / 2), n - 1].filter((i) => i >= 0 && i < n))]
+  // Pocas etiquetas: hoy, inicio, fin y una en medio, en ese orden de prioridad.
+  // Una etiqueta que quedaría encima de otra ya puesta se omite (si hoy es el
+  // segundo mes, "nov 26" y "Hoy" se montaban).
+  const LABEL_GAP = 40
+  const labelIdx = []
+  for (const i of [currentIdx, 0, n - 1, Math.round((n - 1) / 2)]) {
+    if (i < 0 || i >= n || labelIdx.includes(i)) continue
+    if (labelIdx.every((j) => Math.abs(x(i) - x(j)) >= LABEL_GAP)) labelIdx.push(i)
+  }
 
   return (
     <View>
@@ -264,7 +271,7 @@ const s = StyleSheet.create({
   tooltipTag: { color: colors.textMuted, fontWeight: '500', fontSize: 12 },
   tooltipRow: { flexDirection: 'row', gap: 12 },
   tooltipK: { color: colors.textMuted, fontSize: 11, fontWeight: '600' },
-  tooltipV: { fontSize: 20, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  tooltipV: { fontSize: 20, fontWeight: '800' },
   tooltipFlow: { color: colors.textMuted, fontSize: 12 },
   seg: {
     flexDirection: 'row', alignSelf: 'flex-start', marginBottom: 10, padding: 3, gap: 2,
